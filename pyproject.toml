@@ -1,0 +1,21 @@
+[project]
+name = "oob-approval"
+version = "0.1.0"
+description = "Out-of-band, Ed25519-signed human approval gate for agent actions."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=42"]
+
+[project.scripts]
+oob-approval = "oob_approval.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oob_approval"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
